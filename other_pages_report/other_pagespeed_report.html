@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google PageSpeed Insights Audit Report</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1a1d21;
+    --muted: #5f6672;
+    --border: #e3e6eb;
+    --good-bg: #e6f6ec;
+    --good-fg: #0c6b2d;
+    --avg-bg: #fff4e0;
+    --avg-fg: #9a5b00;
+    --poor-bg: #fde8e8;
+    --poor-fg: #b42318;
+    --accent: #1a73e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 20px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; margin-bottom: 20px;
+  }
+  h1 { margin: 0; font-size: 24px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .summary { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 16px; min-width: 130px;
+  }
+  .stat-label { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: .5px; }
+  .stat-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  input[type="search"] {
+    flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 14px; background: var(--card);
+  }
+  .filter-bar {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filter-btn.warn.active { background: #d97706; border-color: #d97706; color: #fff; }
+  .filter-btn.poor.active { background: #b42318; border-color: #b42318; color: #fff; }
+  .filter-btn.good.active { background: #0c6b2d; border-color: #0c6b2d; color: #fff; }
+  .visible-count { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .copy-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .table-wrap {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: left; }
+  th {
+    background: #fafbfc; font-size: 12px; text-transform: uppercase; color: var(--muted);
+    letter-spacing: .4px; cursor: pointer; user-select: none;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafcff; }
+  .num { color: var(--muted); width: 48px; }
+  .center { text-align: center; width: 110px; }
+  .page-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .page-url { font-size: 12px; color: var(--muted); text-decoration: none; word-break: break-all; }
+  .page-url:hover { color: var(--accent); text-decoration: underline; }
+  .badge {
+    display: inline-block; min-width: 46px; padding: 4px 10px; border-radius: 999px;
+    font-weight: 700; font-size: 13px; text-align: center;
+  }
+  .badge-good { background: var(--good-bg); color: var(--good-fg); }
+  .badge-avg { background: var(--avg-bg); color: var(--avg-fg); }
+  .badge-poor { background: var(--poor-bg); color: var(--poor-fg); }
+  .badge-err { background: #eceef2; color: #555; }
+  .links { width: 320px; white-space: nowrap; }
+  .btn-link, .btn-sub {
+    display: inline-block; padding: 6px 10px; border-radius: 6px; font-size: 12px;
+    font-weight: 600; text-decoration: none; margin: 2px 4px 2px 0;
+  }
+  .btn-link { background: var(--accent); color: #fff; }
+  .btn-link:hover { filter: brightness(0.92); }
+  .btn-sub { background: #eef3fd; color: var(--accent); }
+  .btn-sub:hover { background: #dce8fc; }
+  .err-msg { margin-top: 4px; font-size: 12px; color: var(--poor-fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Google PageSpeed Insights Audit</h1>
+      <div class="meta">Generated: 2026-12-18 13:36:33 · Mode: Browser (pagespeed.web.dev snapshot links)</div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-label">Pages Scanned</div><div class="stat-val">126</div></div>
+      <div class="stat"><div class="stat-label">Avg Mobile</div><div class="stat-val">68</div></div>
+      <div class="stat"><div class="stat-label">Avg Desktop</div><div class="stat-val">79</div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="filter" type="search" placeholder="Filter by page name or URL...">
+    <button id="copy-visible" class="copy-btn" type="button" title="Copy currently visible URLs">Copy Visible URLs</button>
+    <span id="visible-count" class="visible-count"></span>
+  </div>
+
+  <div class="filter-bar" id="score-filters">
+    <button class="filter-btn active" type="button" data-filter="all">All</button>
+    <button class="filter-btn warn" type="button" data-filter="needs_work">Needs Improvement (&lt; 90)</button>
+    <button class="filter-btn poor" type="button" data-filter="poor">Poor (&lt; 50)</button>
+    <button class="filter-btn warn" type="button" data-filter="mobile_lt_90">Mobile &lt; 90</button>
+    <button class="filter-btn warn" type="button" data-filter="desktop_lt_90">Desktop &lt; 90</button>
+    <button class="filter-btn warn" type="button" data-filter="both_lt_90">Both &lt; 90</button>
+    <button class="filter-btn good" type="button" data-filter="good">Good (90+ Both)</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="psi-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Page</th>
+          <th class="center" data-sort="mobile">Mobile &#8597;</th>
+          <th class="center" data-sort="desktop">Desktop &#8597;</th>
+          <th>Generated Report Links</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+            <tr data-mobile="56" data-desktop="67">
+                <td class="num">1</td>
+                <td>
+                    <div class="page-name">200 Booths One Standard Captivate At The Arizona Wedding Show</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/200-booths-one-standard-captivate-at-the-arizona-wedding-show/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/200-booths-one-standard-captivate-at-the-arizona-wedding-show/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">56</span></td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-200-booths-one-standard-captivate-at-the-arizona-wedding-show/2fn8kz9xgxskk2yhm91owc?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-200-booths-one-standard-captivate-at-the-arizona-wedding-show/2fn8kz9xgxskk2yhm91owc?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="73" data-desktop="89">
+                <td class="num">2</td>
+                <td>
+                    <div class="page-name">A Night In New York City Bringing A New Leafs Camaraderie Gala To Life</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/a-night-in-new-york-city-bringing-a-new-leafs-camaraderie-gala-to-life/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/a-night-in-new-york-city-bringing-a-new-leafs-camaraderie-gala-to-life/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">73</span></td>
+                <td class="center"><span class="badge badge-avg">89</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-a-night-in-new-york-city-bringing-a-new-leafs-camaraderie-gala-to-life/r07b7sdxtrk6blce5k2lpc?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-a-night-in-new-york-city-bringing-a-new-leafs-camaraderie-gala-to-life/r07b7sdxtrk6blce5k2lpc?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="56" data-desktop="64">
+                <td class="num">3</td>
+                <td>
+                    <div class="page-name">Areas We Serve Chandler</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/areas-we-serve-chandler/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/areas-we-serve-chandler/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">56</span></td>
+                <td class="center"><span class="badge badge-avg">64</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-chandler/yhr2ctxa707k4ostryam4m?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-chandler/yhr2ctxa707k4ostryam4m?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="60" data-desktop="-1">
+                <td class="num">4</td>
+                <td>
+                    <div class="page-name">Areas We Serve Gilbert</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/areas-we-serve-gilbert/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/areas-we-serve-gilbert/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">60</span></td>
+                <td class="center"><span class="badge badge-err">ERR</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-gilbert/nr0to6di8xd6lxni9uj5c9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-gilbert/nr0to6di8xd6lxni9uj5c9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="65" data-desktop="70">
+                <td class="num">5</td>
+                <td>
+                    <div class="page-name">Areas We Serve Mesa</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/areas-we-serve-mesa/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/areas-we-serve-mesa/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">65</span></td>
+                <td class="center"><span class="badge badge-avg">70</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-mesa/98vkw8fgz6uzo9ejsdmozf?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-mesa/98vkw8fgz6uzo9ejsdmozf?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="64" data-desktop="58">
+                <td class="num">6</td>
+                <td>
+                    <div class="page-name">Areas We Serve Tempe</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/areas-we-serve-tempe/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/areas-we-serve-tempe/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">64</span></td>
+                <td class="center"><span class="badge badge-avg">58</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-tempe/oeujbaypec4dzgith43oxi?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-areas-we-serve-tempe/oeujbaypec4dzgith43oxi?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="37" data-desktop="59">
+                <td class="num">7</td>
+                <td>
+                    <div class="page-name">Booths That Book Clients Captivate Event Rentals At The Arizona Bridal Wedding Expo</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/booths-that-book-clients-captivate-event-rentals-at-the-arizona-bridal-wedding-expo/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/booths-that-book-clients-captivate-event-rentals-at-the-arizona-bridal-wedding-expo/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">37</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-booths-that-book-clients-captivate-event-rentals-at-the-arizona-bridal-wedding-expo/5sdldo9oboapc2hcdg41n3?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-booths-that-book-clients-captivate-event-rentals-at-the-arizona-bridal-wedding-expo/5sdldo9oboapc2hcdg41n3?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="72" data-desktop="66">
+                <td class="num">8</td>
+                <td>
+                    <div class="page-name">Catalog</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/catalog/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/catalog/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">72</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-catalog/tbvjoqkr25tj87ap3ugv8p?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-catalog/tbvjoqkr25tj87ap3ugv8p?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="43" data-desktop="65">
+                <td class="num">9</td>
+                <td>
+                    <div class="page-name">Catering Essentials</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/catering-essentials/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/catering-essentials/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">43</span></td>
+                <td class="center"><span class="badge badge-avg">65</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-catering-essentials/n7prl62s691ckk7s8br04c?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-catering-essentials/n7prl62s691ckk7s8br04c?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="59" data-desktop="66">
+                <td class="num">10</td>
+                <td>
+                    <div class="page-name">Celebrating A Doctorate A North Phoenix Graduation Party</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/celebrating-a-doctorate-a-north-phoenix-graduation-party/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/celebrating-a-doctorate-a-north-phoenix-graduation-party/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-celebrating-a-doctorate-a-north-phoenix-graduation-party/02h48vaw3uuldtwnj7x1cz?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-celebrating-a-doctorate-a-north-phoenix-graduation-party/02h48vaw3uuldtwnj7x1cz?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="58" data-desktop="70">
+                <td class="num">11</td>
+                <td>
+                    <div class="page-name">Corporate Large Scale Event Rentals In Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/corporate-large-scale-event-rentals-in-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/corporate-large-scale-event-rentals-in-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">58</span></td>
+                <td class="center"><span class="badge badge-avg">70</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-corporate-large-scale-event-rentals-in-phoenix/79ngn7y3yt6lygjibmudh8?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-corporate-large-scale-event-rentals-in-phoenix/79ngn7y3yt6lygjibmudh8?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="62" data-desktop="66">
+                <td class="num">12</td>
+                <td>
+                    <div class="page-name">Drink Menus</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/drink-menus/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/drink-menus/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">62</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-drink-menus/u9ylir07jbceul400ynaa9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-drink-menus/u9ylir07jbceul400ynaa9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="54" data-desktop="77">
+                <td class="num">13</td>
+                <td>
+                    <div class="page-name">Espresso Martinis Chandeliers Styling The Clayton House Open House</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/espresso-martinis-chandeliers-styling-the-clayton-house-open-house/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/espresso-martinis-chandeliers-styling-the-clayton-house-open-house/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="center"><span class="badge badge-avg">77</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-espresso-martinis-chandeliers-styling-the-clayton-house-open-house/xnnt4wyptlqisgmkbbdjw9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-espresso-martinis-chandeliers-styling-the-clayton-house-open-house/xnnt4wyptlqisgmkbbdjw9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="61" data-desktop="85">
+                <td class="num">14</td>
+                <td>
+                    <div class="page-name">Event Rentals Chandler Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rentals-chandler-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rentals-chandler-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">61</span></td>
+                <td class="center"><span class="badge badge-avg">85</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-chandler-az/lw85160w6i15vd9hqmoys5?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-chandler-az/lw85160w6i15vd9hqmoys5?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="59" data-desktop="75">
+                <td class="num">15</td>
+                <td>
+                    <div class="page-name">Event Rentals Gilbert Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rentals-gilbert-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rentals-gilbert-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="center"><span class="badge badge-avg">75</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-gilbert-az/jg4uyk9hq5lu4klzs1kr5g?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-gilbert-az/jg4uyk9hq5lu4klzs1kr5g?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="44" data-desktop="73">
+                <td class="num">16</td>
+                <td>
+                    <div class="page-name">Event Rentals Glendale</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rentals-glendale/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rentals-glendale/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">44</span></td>
+                <td class="center"><span class="badge badge-avg">73</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-glendale/mttjnlvd94h1p9tjxinldl?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-glendale/mttjnlvd94h1p9tjxinldl?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="76" data-desktop="73">
+                <td class="num">17</td>
+                <td>
+                    <div class="page-name">Event Rentals Mesa Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rentals-mesa-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rentals-mesa-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">76</span></td>
+                <td class="center"><span class="badge badge-avg">73</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-mesa-az/7yw114cy1kreu9kbtvafpr?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-mesa-az/7yw114cy1kreu9kbtvafpr?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="51" data-desktop="59">
+                <td class="num">18</td>
+                <td>
+                    <div class="page-name">Event Rentals Phoenix Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rentals-phoenix-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rentals-phoenix-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">51</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-phoenix-az/hucnxnse9x7urxyy9hsn8g?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-phoenix-az/hucnxnse9x7urxyy9hsn8g?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="67" data-desktop="91">
+                <td class="num">19</td>
+                <td>
+                    <div class="page-name">Event Rentals Scottsdale Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rentals-scottsdale-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rentals-scottsdale-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="center"><span class="badge badge-good">91</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-scottsdale-az/u73p084ipfpn5315yaomq6?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-scottsdale-az/u73p084ipfpn5315yaomq6?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="63" data-desktop="54">
+                <td class="num">20</td>
+                <td>
+                    <div class="page-name">Event Rentals Tempe Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rentals-tempe-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rentals-tempe-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">63</span></td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-tempe-az/a4br3dfnj58kd47w8acuty?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rentals-tempe-az/a4br3dfnj58kd47w8acuty?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="57" data-desktop="77">
+                <td class="num">21</td>
+                <td>
+                    <div class="page-name">Event Seating Arrangements Maximizing Space</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-seating-arrangements-maximizing-space/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-seating-arrangements-maximizing-space/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">57</span></td>
+                <td class="center"><span class="badge badge-avg">77</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-seating-arrangements-maximizing-space/3ft2o6kaiyn569sfndtdl6?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-seating-arrangements-maximizing-space/3ft2o6kaiyn569sfndtdl6?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="69" data-desktop="63">
+                <td class="num">22</td>
+                <td>
+                    <div class="page-name">Expo</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/expo/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/expo/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">69</span></td>
+                <td class="center"><span class="badge badge-avg">63</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-expo/h8mqo7fflqn745cwat0bc2?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-expo/h8mqo7fflqn745cwat0bc2?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="62" data-desktop="70">
+                <td class="num">23</td>
+                <td>
+                    <div class="page-name">Featured Events</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/featured-events/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/featured-events/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">62</span></td>
+                <td class="center"><span class="badge badge-avg">70</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-featured-events/n263ufetv1mh9fqfkrik2i?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-featured-events/n263ufetv1mh9fqfkrik2i?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="50" data-desktop="52">
+                <td class="num">24</td>
+                <td>
+                    <div class="page-name">Gala Fundraiser Event Rentals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/gala-fundraiser-event-rentals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/gala-fundraiser-event-rentals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">50</span></td>
+                <td class="center"><span class="badge badge-avg">52</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gala-fundraiser-event-rentals/ex9q23thzg8rz85slg8ilt?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gala-fundraiser-event-rentals/ex9q23thzg8rz85slg8ilt?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="52" data-desktop="77">
+                <td class="num">25</td>
+                <td>
+                    <div class="page-name">Large Event Tent Rentals In Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/large-event-tent-rentals-in-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/large-event-tent-rentals-in-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">52</span></td>
+                <td class="center"><span class="badge badge-avg">77</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-large-event-tent-rentals-in-phoenix/nww7g4lrx89aa2owzclmbe?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-large-event-tent-rentals-in-phoenix/nww7g4lrx89aa2owzclmbe?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="54" data-desktop="67">
+                <td class="num">26</td>
+                <td>
+                    <div class="page-name">Lounge Collection</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lounge-collection/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lounge-collection/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lounge-collection/q93z6rpj04las7v0wz7n2i?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lounge-collection/q93z6rpj04las7v0wz7n2i?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="43" data-desktop="58">
+                <td class="num">27</td>
+                <td>
+                    <div class="page-name">Lp Arches</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-arches/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-arches/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">43</span></td>
+                <td class="center"><span class="badge badge-avg">58</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-arches/k0f8nrhgpm34m7pmjo8bw3?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-arches/k0f8nrhgpm34m7pmjo8bw3?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="45" data-desktop="63">
+                <td class="num">28</td>
+                <td>
+                    <div class="page-name">Lp Av</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-av/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-av/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">45</span></td>
+                <td class="center"><span class="badge badge-avg">63</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-av/x9t78zaciyknth622r5eue?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-av/x9t78zaciyknth622r5eue?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="56" data-desktop="67">
+                <td class="num">29</td>
+                <td>
+                    <div class="page-name">Lp Backdrops</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-backdrops/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-backdrops/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">56</span></td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-backdrops/0r6nufgqus4yb0c5p2u86p?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-backdrops/0r6nufgqus4yb0c5p2u86p?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="52" data-desktop="60">
+                <td class="num">30</td>
+                <td>
+                    <div class="page-name">Lp Champagne Walls</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-champagne-walls/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-champagne-walls/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">52</span></td>
+                <td class="center"><span class="badge badge-avg">60</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-champagne-walls/n75hpm0vmr03s3fq3mj5a6?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-champagne-walls/n75hpm0vmr03s3fq3mj5a6?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="57" data-desktop="69">
+                <td class="num">31</td>
+                <td>
+                    <div class="page-name">Lp Corporate</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-corporate/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-corporate/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">57</span></td>
+                <td class="center"><span class="badge badge-avg">69</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-corporate/jov7rsqv229frliefw4e25?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-corporate/jov7rsqv229frliefw4e25?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="49" data-desktop="48">
+                <td class="num">32</td>
+                <td>
+                    <div class="page-name">Lp Dance Floors</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-dance-floors/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-dance-floors/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">49</span></td>
+                <td class="center"><span class="badge badge-poor">48</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-dance-floors/0htif3pka8klhy9fe2i7fw?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-dance-floors/0htif3pka8klhy9fe2i7fw?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="53" data-desktop="54">
+                <td class="num">33</td>
+                <td>
+                    <div class="page-name">Lp Decor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-decor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-decor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">53</span></td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-decor/hj1p0dma1mbt2dukwhtmqt?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-decor/hj1p0dma1mbt2dukwhtmqt?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="59" data-desktop="61">
+                <td class="num">34</td>
+                <td>
+                    <div class="page-name">Lp Event Packages</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-event-packages/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-event-packages/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="center"><span class="badge badge-avg">61</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-event-packages/1ea4opdk2s04yzosj5f12u?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-event-packages/1ea4opdk2s04yzosj5f12u?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="49" data-desktop="57">
+                <td class="num">35</td>
+                <td>
+                    <div class="page-name">Lp Florals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-florals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-florals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">49</span></td>
+                <td class="center"><span class="badge badge-avg">57</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-florals/pj6oqduqpd1a2qj9z3se28?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-florals/pj6oqduqpd1a2qj9z3se28?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="53" data-desktop="38">
+                <td class="num">36</td>
+                <td>
+                    <div class="page-name">Lp Hvac</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-hvac/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-hvac/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">53</span></td>
+                <td class="center"><span class="badge badge-poor">38</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-hvac/b790k8sfp4zx7e85878rs5?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-hvac/b790k8sfp4zx7e85878rs5?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="54" data-desktop="64">
+                <td class="num">37</td>
+                <td>
+                    <div class="page-name">Lp Lighting</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-lighting/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-lighting/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="center"><span class="badge badge-avg">64</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-lighting/cq8l9vssyo9z27yh3m4b1y?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-lighting/cq8l9vssyo9z27yh3m4b1y?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="41" data-desktop="59">
+                <td class="num">38</td>
+                <td>
+                    <div class="page-name">Lp Linens</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-linens/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-linens/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">41</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-linens/ehifya90yuktcwsduv1qqs?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-linens/ehifya90yuktcwsduv1qqs?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="55" data-desktop="59">
+                <td class="num">39</td>
+                <td>
+                    <div class="page-name">Lp Lounge</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-lounge/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-lounge/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">55</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-lounge/a5rfiteouvbym8gyacct0k?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-lounge/a5rfiteouvbym8gyacct0k?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="56" data-desktop="59">
+                <td class="num">40</td>
+                <td>
+                    <div class="page-name">Lp Pipe And Drape</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-pipe-and-drape/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-pipe-and-drape/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">56</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-pipe-and-drape/0b0urekfcxem0tx7h17gvo?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-pipe-and-drape/0b0urekfcxem0tx7h17gvo?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="54" data-desktop="60">
+                <td class="num">41</td>
+                <td>
+                    <div class="page-name">Lp Seating</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-seating/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-seating/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="center"><span class="badge badge-avg">60</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-seating/giy239k488i8exvjjkxj2z?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-seating/giy239k488i8exvjjkxj2z?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="40" data-desktop="67">
+                <td class="num">42</td>
+                <td>
+                    <div class="page-name">Lp Signs Letters</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-signs-letters/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-signs-letters/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">40</span></td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-signs-letters/ihu4ok74vvl0xqk220oww0?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-signs-letters/ihu4ok74vvl0xqk220oww0?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="43" data-desktop="66">
+                <td class="num">43</td>
+                <td>
+                    <div class="page-name">Lp Sips</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-sips/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-sips/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">43</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-sips/463kyjhnox8wpzlgal4h1n?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-sips/463kyjhnox8wpzlgal4h1n?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="40" data-desktop="57">
+                <td class="num">44</td>
+                <td>
+                    <div class="page-name">Lp Staging</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-staging/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-staging/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">40</span></td>
+                <td class="center"><span class="badge badge-avg">57</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-staging/wnqccwgv5tzscl1l7kbkdf?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-staging/wnqccwgv5tzscl1l7kbkdf?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="52" data-desktop="62">
+                <td class="num">45</td>
+                <td>
+                    <div class="page-name">Lp Tables Chairs</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-tables-chairs/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-tables-chairs/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">52</span></td>
+                <td class="center"><span class="badge badge-avg">62</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tables-chairs/yqdouuivqzd3fe8qsqhcyr?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tables-chairs/yqdouuivqzd3fe8qsqhcyr?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="43" data-desktop="77">
+                <td class="num">46</td>
+                <td>
+                    <div class="page-name">Lp Tables</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-tables/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-tables/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">43</span></td>
+                <td class="center"><span class="badge badge-avg">77</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tables/265f2jspcocb81ig71afp3?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tables/265f2jspcocb81ig71afp3?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="41" data-desktop="59">
+                <td class="num">47</td>
+                <td>
+                    <div class="page-name">Lp Tableware</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-tableware/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-tableware/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">41</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tableware/xaw3dzam7b63as8kd10uzm?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tableware/xaw3dzam7b63as8kd10uzm?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="57" data-desktop="60">
+                <td class="num">48</td>
+                <td>
+                    <div class="page-name">Lp Tents</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-tents/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-tents/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">57</span></td>
+                <td class="center"><span class="badge badge-avg">60</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tents/1akmw7srn0lgeqaunskp50?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tents/1akmw7srn0lgeqaunskp50?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="53" data-desktop="73">
+                <td class="num">49</td>
+                <td>
+                    <div class="page-name">Lp Throne Chairs</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-throne-chairs/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-throne-chairs/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">53</span></td>
+                <td class="center"><span class="badge badge-avg">73</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-throne-chairs/r34a8l4mlzygo35eqx46m9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-throne-chairs/r34a8l4mlzygo35eqx46m9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="43" data-desktop="63">
+                <td class="num">50</td>
+                <td>
+                    <div class="page-name">Lp Tradeshow</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lp-tradeshow/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lp-tradeshow/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">43</span></td>
+                <td class="center"><span class="badge badge-avg">63</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tradeshow/mp70zhb8uub2bj4nv8hnjl?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lp-tradeshow/mp70zhb8uub2bj4nv8hnjl?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="29" data-desktop="70">
+                <td class="num">51</td>
+                <td>
+                    <div class="page-name">Media Room</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/media-room/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/media-room/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">29</span></td>
+                <td class="center"><span class="badge badge-avg">70</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-media-room/gen4168w6oaosv91rpfp8c?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-media-room/gen4168w6oaosv91rpfp8c?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="53" data-desktop="67">
+                <td class="num">52</td>
+                <td>
+                    <div class="page-name">Party Rental Ideas For Celebrations Transform Your Next Event</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/party-rental-ideas-for-celebrations-transform-your-next-event/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/party-rental-ideas-for-celebrations-transform-your-next-event/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">53</span></td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-party-rental-ideas-for-celebrations-transform-your-next-event/xnao42nwf0z52uut4i2txq?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-party-rental-ideas-for-celebrations-transform-your-next-event/xnao42nwf0z52uut4i2txq?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="59" data-desktop="66">
+                <td class="num">53</td>
+                <td>
+                    <div class="page-name">Party Rentals In Phoenix Elevate Every Event With Premium Rentals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/party-rentals-in-phoenix-elevate-every-event-with-premium-rentals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/party-rentals-in-phoenix-elevate-every-event-with-premium-rentals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-party-rentals-in-phoenix-elevate-every-event-with-premium-rentals/pm40vkhkdahww3oeedbu1l?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-party-rentals-in-phoenix-elevate-every-event-with-premium-rentals/pm40vkhkdahww3oeedbu1l?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="45" data-desktop="83">
+                <td class="num">54</td>
+                <td>
+                    <div class="page-name">Phoenix Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/phoenix-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/phoenix-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">45</span></td>
+                <td class="center"><span class="badge badge-avg">83</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-phoenix-az/jfsq9iwewhfa43q726gyfu?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-phoenix-az/jfsq9iwewhfa43q726gyfu?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="54" data-desktop="82">
+                <td class="num">55</td>
+                <td>
+                    <div class="page-name">Pipe And Drape Rentals For Events Trade Shows</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/pipe-and-drape-rentals-for-events-trade-shows/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/pipe-and-drape-rentals-for-events-trade-shows/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="center"><span class="badge badge-avg">82</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-pipe-and-drape-rentals-for-events-trade-shows/izljr5f7m8gngs444f79h9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-pipe-and-drape-rentals-for-events-trade-shows/izljr5f7m8gngs444f79h9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="100" data-desktop="100">
+                <td class="num">56</td>
+                <td>
+                    <div class="page-name">Product Listing</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-listing/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-listing/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-listing/murh844nnfr93d39rp7vxl?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-listing/murh844nnfr93d39rp7vxl?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="40" data-desktop="71">
+                <td class="num">57</td>
+                <td>
+                    <div class="page-name">Requestquote</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/requestquote/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/requestquote/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">40</span></td>
+                <td class="center"><span class="badge badge-avg">71</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-requestquote/ax39ym9ffug9h506umzjgn?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-requestquote/ax39ym9ffug9h506umzjgn?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="50" data-desktop="64">
+                <td class="num">58</td>
+                <td>
+                    <div class="page-name">Staging Lighting For Corporate Events And Brand Activations</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/staging-lighting-for-corporate-events-and-brand-activations/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/staging-lighting-for-corporate-events-and-brand-activations/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">50</span></td>
+                <td class="center"><span class="badge badge-avg">64</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-staging-lighting-for-corporate-events-and-brand-activations/jqdq2ukbvbpujzjbwazpdh?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-staging-lighting-for-corporate-events-and-brand-activations/jqdq2ukbvbpujzjbwazpdh?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="38" data-desktop="59">
+                <td class="num">59</td>
+                <td>
+                    <div class="page-name">Vip Tents For 200000 Guests Captivate At Luke Days Air Show</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/vip-tents-for-200000-guests-captivate-at-luke-days-air-show/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/vip-tents-for-200000-guests-captivate-at-luke-days-air-show/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">38</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-vip-tents-for-200000-guests-captivate-at-luke-days-air-show/6tso6zsggtfcmivwuuraef?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-vip-tents-for-200000-guests-captivate-at-luke-days-air-show/6tso6zsggtfcmivwuuraef?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="95" data-desktop="100">
+                <td class="num">60</td>
+                <td>
+                    <div class="page-name">Ambiance Lighting Guide Uplighting Bistro Lights String Lights For Events</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/ambiance-lighting-guide-uplighting-bistro-lights-string-lights-for-events/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/ambiance-lighting-guide-uplighting-bistro-lights-string-lights-for-events/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">95</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-ambiance-lighting-guide-uplighting-bistro-lights-string-lights-for-events/ff1h0hmnu9hoijld49lwsp?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-ambiance-lighting-guide-uplighting-bistro-lights-string-lights-for-events/ff1h0hmnu9hoijld49lwsp?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="88" data-desktop="100">
+                <td class="num">61</td>
+                <td>
+                    <div class="page-name">Av Tent Rentals For Company Events In Chandler</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/av-tent-rentals-for-company-events-in-chandler/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/av-tent-rentals-for-company-events-in-chandler/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">88</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-av-tent-rentals-for-company-events-in-chandler/fd3cg7aexsrbv7du67a8e5?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-av-tent-rentals-for-company-events-in-chandler/fd3cg7aexsrbv7du67a8e5?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="86" data-desktop="100">
+                <td class="num">62</td>
+                <td>
+                    <div class="page-name">Baby Shower Decorations In Phoenix Create A Celebration That Feels Effortless</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/baby-shower-decorations-in-phoenix-create-a-celebration-that-feels-effortless/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/baby-shower-decorations-in-phoenix-create-a-celebration-that-feels-effortless/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">86</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-baby-shower-decorations-in-phoenix-create-a-celebration-that-feels-effortless/93s8dkervdixj54d4sm9xa?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-baby-shower-decorations-in-phoenix-create-a-celebration-that-feels-effortless/93s8dkervdixj54d4sm9xa?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="95" data-desktop="100">
+                <td class="num">63</td>
+                <td>
+                    <div class="page-name">Bachelorette Party Rentals In Scottsdale Lounges Bars Decor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/bachelorette-party-rentals-in-scottsdale-lounges-bars-decor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/bachelorette-party-rentals-in-scottsdale-lounges-bars-decor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">95</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-bachelorette-party-rentals-in-scottsdale-lounges-bars-decor/uqyoef1cp5no8ogmx4elxm?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-bachelorette-party-rentals-in-scottsdale-lounges-bars-decor/uqyoef1cp5no8ogmx4elxm?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="93" data-desktop="100">
+                <td class="num">64</td>
+                <td>
+                    <div class="page-name">Bridal Shower Decor Rentals In Tempe Backdrops Linens Champagne Walls</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/bridal-shower-decor-rentals-in-tempe-backdrops-linens-champagne-walls/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/bridal-shower-decor-rentals-in-tempe-backdrops-linens-champagne-walls/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">93</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-bridal-shower-decor-rentals-in-tempe-backdrops-linens-champagne-walls/947ta67jteqir80lal5f21?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-bridal-shower-decor-rentals-in-tempe-backdrops-linens-champagne-walls/947ta67jteqir80lal5f21?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="53" data-desktop="78">
+                <td class="num">65</td>
+                <td>
+                    <div class="page-name">Classy Lights For An Outdoor Party Event Planning Tips</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/classy-lights-for-an-outdoor-party-event-planning-tips/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/classy-lights-for-an-outdoor-party-event-planning-tips/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">53</span></td>
+                <td class="center"><span class="badge badge-avg">78</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-classy-lights-for-an-outdoor-party-event-planning-tips/889jdvvzo37fcpzofm3agh?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-classy-lights-for-an-outdoor-party-event-planning-tips/889jdvvzo37fcpzofm3agh?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="95" data-desktop="100">
+                <td class="num">66</td>
+                <td>
+                    <div class="page-name">Dance Floor Delivery Outside Phoenix Options For Backyard Remote Venues</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/dance-floor-delivery-outside-phoenix-options-for-backyard-remote-venues/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/dance-floor-delivery-outside-phoenix-options-for-backyard-remote-venues/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">95</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-delivery-outside-phoenix-options-for-backyard-remote-venues/0yw7lbdmetusve9pm9pbqm?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-delivery-outside-phoenix-options-for-backyard-remote-venues/0yw7lbdmetusve9pm9pbqm?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="86" data-desktop="100">
+                <td class="num">67</td>
+                <td>
+                    <div class="page-name">Dance Floor Installation For Outdoor Events In Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/dance-floor-installation-for-outdoor-events-in-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/dance-floor-installation-for-outdoor-events-in-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">86</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-installation-for-outdoor-events-in-phoenix/hsxvb8uxkenjxh0hg6col2?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-installation-for-outdoor-events-in-phoenix/hsxvb8uxkenjxh0hg6col2?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="44" data-desktop="56">
+                <td class="num">68</td>
+                <td>
+                    <div class="page-name">Dance Floor Rental Costs Explained</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/dance-floor-rental-costs-explained/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/dance-floor-rental-costs-explained/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">44</span></td>
+                <td class="center"><span class="badge badge-avg">56</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-rental-costs-explained/8v8t3gqzfmabcrqg8bmsm9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-rental-costs-explained/8v8t3gqzfmabcrqg8bmsm9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="92" data-desktop="100">
+                <td class="num">69</td>
+                <td>
+                    <div class="page-name">Dance Floor Sizes How To Choose The Right One</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/dance-floor-sizes-how-to-choose-the-right-one/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/dance-floor-sizes-how-to-choose-the-right-one/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">92</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-sizes-how-to-choose-the-right-one/ijmh0nak2amz68jllsd4ku?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dance-floor-sizes-how-to-choose-the-right-one/ijmh0nak2amz68jllsd4ku?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">70</td>
+                <td>
+                    <div class="page-name">Dinnerware Glassware Flatware Rentals In Peoria Az How Much To Order Per Guest</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/dinnerware-glassware-flatware-rentals-in-peoria-az-how-much-to-order-per-guest/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/dinnerware-glassware-flatware-rentals-in-peoria-az-how-much-to-order-per-guest/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dinnerware-glassware-flatware-rentals-in-peoria-az-how-much-to-order-per-guest/d5o47hef8cfhjqn8131q86?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-dinnerware-glassware-flatware-rentals-in-peoria-az-how-much-to-order-per-guest/d5o47hef8cfhjqn8131q86?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="90" data-desktop="100">
+                <td class="num">71</td>
+                <td>
+                    <div class="page-name">Escape The Heat Essential Indoor Party Rentals For Summer Events</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/escape-the-heat-essential-indoor-party-rentals-for-summer-events/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/escape-the-heat-essential-indoor-party-rentals-for-summer-events/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">90</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-escape-the-heat-essential-indoor-party-rentals-for-summer-events/a9nk01w4lh22sekqjklsck?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-escape-the-heat-essential-indoor-party-rentals-for-summer-events/a9nk01w4lh22sekqjklsck?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="42" data-desktop="56">
+                <td class="num">72</td>
+                <td>
+                    <div class="page-name">Evening Weddings Lighting Decor Drinks Music Tips For A Perfect Night</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/evening-weddings-lighting-decor-drinks-music-tips-for-a-perfect-night/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/evening-weddings-lighting-decor-drinks-music-tips-for-a-perfect-night/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">42</span></td>
+                <td class="center"><span class="badge badge-avg">56</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-evening-weddings-lighting-decor-drinks-music-tips-for-a-perfect-night/ejd665msyr62zmz6dro11j?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-evening-weddings-lighting-decor-drinks-music-tips-for-a-perfect-night/ejd665msyr62zmz6dro11j?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="95" data-desktop="100">
+                <td class="num">73</td>
+                <td>
+                    <div class="page-name">Event Bar Beverage Setup Guide Tap Trailers Champagne Walls Bar Rentals Compared</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-bar-beverage-setup-guide-tap-trailers-champagne-walls-bar-rentals-compared/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-bar-beverage-setup-guide-tap-trailers-champagne-walls-bar-rentals-compared/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">95</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-bar-beverage-setup-guide-tap-trailers-champagne-walls-bar-rentals-compared/sdduzixgfm7gvwcyxm3nz8?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-bar-beverage-setup-guide-tap-trailers-champagne-walls-bar-rentals-compared/sdduzixgfm7gvwcyxm3nz8?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="93" data-desktop="100">
+                <td class="num">74</td>
+                <td>
+                    <div class="page-name">Event Rental Booking Timeline How Far In Advance Should You Book</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/event-rental-booking-timeline-how-far-in-advance-should-you-book/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/event-rental-booking-timeline-how-far-in-advance-should-you-book/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">93</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rental-booking-timeline-how-far-in-advance-should-you-book/g60qq4xjmsjf8wkhfzaju8?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-event-rental-booking-timeline-how-far-in-advance-should-you-book/g60qq4xjmsjf8wkhfzaju8?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">75</td>
+                <td>
+                    <div class="page-name">Fundraiser Nonprofit Event Rentals In Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/fundraiser-nonprofit-event-rentals-in-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/fundraiser-nonprofit-event-rentals-in-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-fundraiser-nonprofit-event-rentals-in-phoenix/ki8eathp90rnzj5x9lwlfw?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-fundraiser-nonprofit-event-rentals-in-phoenix/ki8eathp90rnzj5x9lwlfw?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="82" data-desktop="99">
+                <td class="num">76</td>
+                <td>
+                    <div class="page-name">Garden Wedding Decorations For Phoenix Celebrations Transform Your Outdoor I Do</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/garden-wedding-decorations-for-phoenix-celebrations-transform-your-outdoor-i-do/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/garden-wedding-decorations-for-phoenix-celebrations-transform-your-outdoor-i-do/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">82</span></td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-garden-wedding-decorations-for-phoenix-celebrations-transform-your-outdoor-i-do/8q45q6kme1dik81m9d5zzx?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-garden-wedding-decorations-for-phoenix-celebrations-transform-your-outdoor-i-do/8q45q6kme1dik81m9d5zzx?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="58" data-desktop="70">
+                <td class="num">77</td>
+                <td>
+                    <div class="page-name">Gender Reveal Party Rentals In Queen Creek Az Backdrops Signs Lounge Setups</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/gender-reveal-party-rentals-in-queen-creek-az-backdrops-signs-lounge-setups/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/gender-reveal-party-rentals-in-queen-creek-az-backdrops-signs-lounge-setups/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">58</span></td>
+                <td class="center"><span class="badge badge-avg">70</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gender-reveal-party-rentals-in-queen-creek-az-backdrops-signs-lounge-setups/4v2w6iudwazuymavgpwihv?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gender-reveal-party-rentals-in-queen-creek-az-backdrops-signs-lounge-setups/4v2w6iudwazuymavgpwihv?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="85" data-desktop="99">
+                <td class="num">78</td>
+                <td>
+                    <div class="page-name">Glendale Az Event Styles Venues How Captivate Brings Local Celebrations To Life</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/glendale-az-event-styles-venues-how-captivate-brings-local-celebrations-to-life/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/glendale-az-event-styles-venues-how-captivate-brings-local-celebrations-to-life/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">85</span></td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-glendale-az-event-styles-venues-how-captivate-brings-local-celebrations-to-life/2bkq5kw9ou5gj4zfmdb8wi?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-glendale-az-event-styles-venues-how-captivate-brings-local-celebrations-to-life/2bkq5kw9ou5gj4zfmdb8wi?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="93" data-desktop="100">
+                <td class="num">79</td>
+                <td>
+                    <div class="page-name">Holiday Party Rentals In Phoenix A Planning Guide For Hosts</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/holiday-party-rentals-in-phoenix-a-planning-guide-for-hosts/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/holiday-party-rentals-in-phoenix-a-planning-guide-for-hosts/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">93</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-holiday-party-rentals-in-phoenix-a-planning-guide-for-hosts/wqextdxbzotz78r42hdjn3?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-holiday-party-rentals-in-phoenix-a-planning-guide-for-hosts/wqextdxbzotz78r42hdjn3?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="50" data-desktop="59">
+                <td class="num">80</td>
+                <td>
+                    <div class="page-name">How Big Of A Tent Should I Rent For A Wedding Size Breakdown For Tables Chairs And More</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/how-big-of-a-tent-should-i-rent-for-a-wedding-size-breakdown-for-tables-chairs-and-more/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/how-big-of-a-tent-should-i-rent-for-a-wedding-size-breakdown-for-tables-chairs-and-more/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">50</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-how-big-of-a-tent-should-i-rent-for-a-wedding-size-breakdown-for-tables-chairs-and-more/zhy7nhljs1292fzxgibxer?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-how-big-of-a-tent-should-i-rent-for-a-wedding-size-breakdown-for-tables-chairs-and-more/zhy7nhljs1292fzxgibxer?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="78" data-desktop="100">
+                <td class="num">81</td>
+                <td>
+                    <div class="page-name">How To Plan A Backyard Party In Phoenix Without The Stress</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/how-to-plan-a-backyard-party-in-phoenix-without-the-stress/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/how-to-plan-a-backyard-party-in-phoenix-without-the-stress/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">78</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-how-to-plan-a-backyard-party-in-phoenix-without-the-stress/6kaxxgguggdh94snta8vxn?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-how-to-plan-a-backyard-party-in-phoenix-without-the-stress/6kaxxgguggdh94snta8vxn?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="94" data-desktop="100">
+                <td class="num">82</td>
+                <td>
+                    <div class="page-name">How To Plan A Stylish Baby Shower With Phoenix Event Rentals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/how-to-plan-a-stylish-baby-shower-with-phoenix-event-rentals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/how-to-plan-a-stylish-baby-shower-with-phoenix-event-rentals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">94</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-how-to-plan-a-stylish-baby-shower-with-phoenix-event-rentals/6k82elm22s92ajqf8czuad?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-how-to-plan-a-stylish-baby-shower-with-phoenix-event-rentals/6k82elm22s92ajqf8czuad?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="95" data-desktop="100">
+                <td class="num">83</td>
+                <td>
+                    <div class="page-name">Kids Birthday Party Rentals In Surprise Az Child Sized Tables Games Throne Chairs</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/kids-birthday-party-rentals-in-surprise-az-child-sized-tables-games-throne-chairs/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/kids-birthday-party-rentals-in-surprise-az-child-sized-tables-games-throne-chairs/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">95</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-kids-birthday-party-rentals-in-surprise-az-child-sized-tables-games-throne-chairs/h9p9mbrkaimbd18c82dih9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-kids-birthday-party-rentals-in-surprise-az-child-sized-tables-games-throne-chairs/h9p9mbrkaimbd18c82dih9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="56" data-desktop="66">
+                <td class="num">84</td>
+                <td>
+                    <div class="page-name">Led Dance Floor Rental In Phoenix What To Know Before You Book</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/led-dance-floor-rental-in-phoenix-what-to-know-before-you-book/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/led-dance-floor-rental-in-phoenix-what-to-know-before-you-book/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">56</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-led-dance-floor-rental-in-phoenix-what-to-know-before-you-book/tz8z3ta150702c2yqgcx5x?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-led-dance-floor-rental-in-phoenix-what-to-know-before-you-book/tz8z3ta150702c2yqgcx5x?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="92" data-desktop="100">
+                <td class="num">85</td>
+                <td>
+                    <div class="page-name">Lounge Furniture Rentals In Mesa How To Design Guest Lounges</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lounge-furniture-rentals-in-mesa-how-to-design-guest-lounges/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lounge-furniture-rentals-in-mesa-how-to-design-guest-lounges/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">92</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lounge-furniture-rentals-in-mesa-how-to-design-guest-lounges/jqhlt89vmjcpkyrdn8xykx?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lounge-furniture-rentals-in-mesa-how-to-design-guest-lounges/jqhlt89vmjcpkyrdn8xykx?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">86</td>
+                <td>
+                    <div class="page-name">Lounge Seating For Wedding Receptions And Events</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/lounge-seating-for-wedding-receptions-and-events/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/lounge-seating-for-wedding-receptions-and-events/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lounge-seating-for-wedding-receptions-and-events/ckphm9eezbl8idx8cf43a8?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-lounge-seating-for-wedding-receptions-and-events/ckphm9eezbl8idx8cf43a8?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="96" data-desktop="100">
+                <td class="num">87</td>
+                <td>
+                    <div class="page-name">Luxury Estate Event Rentals In Paradise Valley Elevating Private Residence Celebrations</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/luxury-estate-event-rentals-in-paradise-valley-elevating-private-residence-celebrations/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/luxury-estate-event-rentals-in-paradise-valley-elevating-private-residence-celebrations/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">96</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-luxury-estate-event-rentals-in-paradise-valley-elevating-private-residence-celebrations/76586gd93fqb0fxsmdky5t?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-luxury-estate-event-rentals-in-paradise-valley-elevating-private-residence-celebrations/76586gd93fqb0fxsmdky5t?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="38" data-desktop="72">
+                <td class="num">88</td>
+                <td>
+                    <div class="page-name">Luxury Tap Trailer Rentals In Phoenix What To Expect</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/luxury-tap-trailer-rentals-in-phoenix-what-to-expect/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/luxury-tap-trailer-rentals-in-phoenix-what-to-expect/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">38</span></td>
+                <td class="center"><span class="badge badge-avg">72</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-luxury-tap-trailer-rentals-in-phoenix-what-to-expect/qf89ziciup1er2k3zhw12s?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-luxury-tap-trailer-rentals-in-phoenix-what-to-expect/qf89ziciup1er2k3zhw12s?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="57" data-desktop="55">
+                <td class="num">89</td>
+                <td>
+                    <div class="page-name">Marquee Letters For Rent Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/marquee-letters-for-rent-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/marquee-letters-for-rent-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">57</span></td>
+                <td class="center"><span class="badge badge-avg">55</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-marquee-letters-for-rent-phoenix/i7zjrtjhukbgwdkl0cu96u?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-marquee-letters-for-rent-phoenix/i7zjrtjhukbgwdkl0cu96u?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="89" data-desktop="99">
+                <td class="num">90</td>
+                <td>
+                    <div class="page-name">Milestone Birthday Party Rentals In Chandler Az</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/milestone-birthday-party-rentals-in-chandler-az/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/milestone-birthday-party-rentals-in-chandler-az/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">89</span></td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-milestone-birthday-party-rentals-in-chandler-az/q5dfx24e2uc2y9dg29i3cy?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-milestone-birthday-party-rentals-in-chandler-az/q5dfx24e2uc2y9dg29i3cy?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="91" data-desktop="100">
+                <td class="num">91</td>
+                <td>
+                    <div class="page-name">Morning Wedding Ideas Timing Planning Tips For A Smooth Start To Your Day</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/morning-wedding-ideas-timing-planning-tips-for-a-smooth-start-to-your-day/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/morning-wedding-ideas-timing-planning-tips-for-a-smooth-start-to-your-day/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">91</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-morning-wedding-ideas-timing-planning-tips-for-a-smooth-start-to-your-day/hwcmhdtj6ct2px7i91ct1c?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-morning-wedding-ideas-timing-planning-tips-for-a-smooth-start-to-your-day/hwcmhdtj6ct2px7i91ct1c?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="88" data-desktop="100">
+                <td class="num">92</td>
+                <td>
+                    <div class="page-name">Outdoor Event Heater Rentals In Gilbert How Many Do You Need</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/outdoor-event-heater-rentals-in-gilbert-how-many-do-you-need/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/outdoor-event-heater-rentals-in-gilbert-how-many-do-you-need/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">88</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-outdoor-event-heater-rentals-in-gilbert-how-many-do-you-need/3cnl9dx8trwhgyh9ea5u9l?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-outdoor-event-heater-rentals-in-gilbert-how-many-do-you-need/3cnl9dx8trwhgyh9ea5u9l?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="86" data-desktop="100">
+                <td class="num">93</td>
+                <td>
+                    <div class="page-name">Quinceanera Decorations Style Layout And Planning Tips For A Stunning Celebration</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/quinceanera-decorations-style-layout-and-planning-tips-for-a-stunning-celebration/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/quinceanera-decorations-style-layout-and-planning-tips-for-a-stunning-celebration/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">86</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-quinceanera-decorations-style-layout-and-planning-tips-for-a-stunning-celebration/kwtjmg3uam2co6kge805jz?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-quinceanera-decorations-style-layout-and-planning-tips-for-a-stunning-celebration/kwtjmg3uam2co6kge805jz?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="90" data-desktop="100">
+                <td class="num">94</td>
+                <td>
+                    <div class="page-name">Renting Table Linens For A Wedding In Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/renting-table-linens-for-a-wedding-in-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/renting-table-linens-for-a-wedding-in-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">90</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-renting-table-linens-for-a-wedding-in-phoenix/oxcca52sgf4sziwsgo80ib?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-renting-table-linens-for-a-wedding-in-phoenix/oxcca52sgf4sziwsgo80ib?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="91" data-desktop="100">
+                <td class="num">95</td>
+                <td>
+                    <div class="page-name">Rustic Wedding Rentals How To Bring Farmhouse Charm To Your Phoenix Celebration</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/rustic-wedding-rentals-how-to-bring-farmhouse-charm-to-your-phoenix-celebration/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/rustic-wedding-rentals-how-to-bring-farmhouse-charm-to-your-phoenix-celebration/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">91</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-rustic-wedding-rentals-how-to-bring-farmhouse-charm-to-your-phoenix-celebration/bpxzyfco47wqt3c2lvjtvz?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-rustic-wedding-rentals-how-to-bring-farmhouse-charm-to-your-phoenix-celebration/bpxzyfco47wqt3c2lvjtvz?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="93" data-desktop="100">
+                <td class="num">96</td>
+                <td>
+                    <div class="page-name">Setting Up For An Easter Day Celebration Tips From A Phoenix Event Rental Company</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/setting-up-for-an-easter-day-celebration-tips-from-a-phoenix-event-rental-company/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/setting-up-for-an-easter-day-celebration-tips-from-a-phoenix-event-rental-company/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">93</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-setting-up-for-an-easter-day-celebration-tips-from-a-phoenix-event-rental-company/67147nwpqqw8vbtk6jt4jb?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-setting-up-for-an-easter-day-celebration-tips-from-a-phoenix-event-rental-company/67147nwpqqw8vbtk6jt4jb?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="58" data-desktop="66">
+                <td class="num">97</td>
+                <td>
+                    <div class="page-name">Setting Up The Perfect Wedding Backdrop</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/setting-up-the-perfect-wedding-backdrop/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/setting-up-the-perfect-wedding-backdrop/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">58</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-setting-up-the-perfect-wedding-backdrop/0zev68a2hydb7851w3uwiv?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-setting-up-the-perfect-wedding-backdrop/0zev68a2hydb7851w3uwiv?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="88" data-desktop="99">
+                <td class="num">98</td>
+                <td>
+                    <div class="page-name">Table And Chair Rental Costs In Phoenix What To Budget By Guest Count</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/table-and-chair-rental-costs-in-phoenix-what-to-budget-by-guest-count/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/table-and-chair-rental-costs-in-phoenix-what-to-budget-by-guest-count/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">88</span></td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-table-and-chair-rental-costs-in-phoenix-what-to-budget-by-guest-count/7bxla7nd5nh1biq0adyll3?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-table-and-chair-rental-costs-in-phoenix-what-to-budget-by-guest-count/7bxla7nd5nh1biq0adyll3?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="85" data-desktop="100">
+                <td class="num">99</td>
+                <td>
+                    <div class="page-name">Tent Delivery Setup And Takedown Services In Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/tent-delivery-setup-and-takedown-services-in-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/tent-delivery-setup-and-takedown-services-in-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">85</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-tent-delivery-setup-and-takedown-services-in-phoenix/713ielriqohhvorz6iwn88?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-tent-delivery-setup-and-takedown-services-in-phoenix/713ielriqohhvorz6iwn88?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="90" data-desktop="100">
+                <td class="num">100</td>
+                <td>
+                    <div class="page-name">Tent Table And Chair Rentals For Outdoor Events Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/tent-table-and-chair-rentals-for-outdoor-events-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/tent-table-and-chair-rentals-for-outdoor-events-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">90</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-tent-table-and-chair-rentals-for-outdoor-events-phoenix/yewp035fyjvk5m00ha798h?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-tent-table-and-chair-rentals-for-outdoor-events-phoenix/yewp035fyjvk5m00ha798h?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="92" data-desktop="100">
+                <td class="num">101</td>
+                <td>
+                    <div class="page-name">Tent Types Explained Frame Tent Vs Pole Tent</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/tent-types-explained-frame-tent-vs-pole-tent/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/tent-types-explained-frame-tent-vs-pole-tent/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">92</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-tent-types-explained-frame-tent-vs-pole-tent/kzlnvmfq7cs3vcfp0vb83y?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-tent-types-explained-frame-tent-vs-pole-tent/kzlnvmfq7cs3vcfp0vb83y?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="87" data-desktop="100">
+                <td class="num">102</td>
+                <td>
+                    <div class="page-name">The Best Wedding Venues In Scottsdale Paired With Perfect Event Rentals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/the-best-wedding-venues-in-scottsdale-paired-with-perfect-event-rentals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/the-best-wedding-venues-in-scottsdale-paired-with-perfect-event-rentals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">87</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-the-best-wedding-venues-in-scottsdale-paired-with-perfect-event-rentals/08qgnxewajpcepo93i9m62?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-the-best-wedding-venues-in-scottsdale-paired-with-perfect-event-rentals/08qgnxewajpcepo93i9m62?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="43" data-desktop="69">
+                <td class="num">103</td>
+                <td>
+                    <div class="page-name">Wedding Decor Wine Barrel Aisle Pieces And Tables To Inspire Your Special Day</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/wedding-decor-wine-barrel-aisle-pieces-and-tables-to-inspire-your-special-day/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/wedding-decor-wine-barrel-aisle-pieces-and-tables-to-inspire-your-special-day/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">43</span></td>
+                <td class="center"><span class="badge badge-avg">69</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-decor-wine-barrel-aisle-pieces-and-tables-to-inspire-your-special-day/anwg7nqxygd99cpa93uk26?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-decor-wine-barrel-aisle-pieces-and-tables-to-inspire-your-special-day/anwg7nqxygd99cpa93uk26?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="94" data-desktop="100">
+                <td class="num">104</td>
+                <td>
+                    <div class="page-name">Wedding Reception Seating Made Simple Party Rental Packages</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/wedding-reception-seating-made-simple-party-rental-packages/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/wedding-reception-seating-made-simple-party-rental-packages/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">94</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-reception-seating-made-simple-party-rental-packages/wlf1ocq69v80r6yxrv6r26?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-reception-seating-made-simple-party-rental-packages/wlf1ocq69v80r6yxrv6r26?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="89" data-desktop="99">
+                <td class="num">105</td>
+                <td>
+                    <div class="page-name">Wedding Rental Packages In Gilbert Tents Tables Decor Bundled By Guest Count</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/wedding-rental-packages-in-gilbert-tents-tables-decor-bundled-by-guest-count/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/wedding-rental-packages-in-gilbert-tents-tables-decor-bundled-by-guest-count/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">89</span></td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-rental-packages-in-gilbert-tents-tables-decor-bundled-by-guest-count/ch1tzepdunwc0u2ejj9u8v?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-rental-packages-in-gilbert-tents-tables-decor-bundled-by-guest-count/ch1tzepdunwc0u2ejj9u8v?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="91" data-desktop="100">
+                <td class="num">106</td>
+                <td>
+                    <div class="page-name">Wedding Rental Packages With Delivery And Setup In Phoenix</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/wedding-rental-packages-with-delivery-and-setup-in-phoenix/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/wedding-rental-packages-with-delivery-and-setup-in-phoenix/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">91</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-rental-packages-with-delivery-and-setup-in-phoenix/34spo6wfwqcc3chbs526t4?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-rental-packages-with-delivery-and-setup-in-phoenix/34spo6wfwqcc3chbs526t4?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="54" data-desktop="72">
+                <td class="num">107</td>
+                <td>
+                    <div class="page-name">Wedding Stage Decoration Made Easy Arbors Arches And Floral Walls</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/wedding-stage-decoration-made-easy-arbors-arches-and-floral-walls/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/wedding-stage-decoration-made-easy-arbors-arches-and-floral-walls/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">54</span></td>
+                <td class="center"><span class="badge badge-avg">72</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-stage-decoration-made-easy-arbors-arches-and-floral-walls/2l4v2nqtvmlsrw4ff7faxf?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-stage-decoration-made-easy-arbors-arches-and-floral-walls/2l4v2nqtvmlsrw4ff7faxf?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="96" data-desktop="100">
+                <td class="num">108</td>
+                <td>
+                    <div class="page-name">Wedding Tent Rental In Scottsdale What You Need For A Backyard Or Venue Ceremony</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/wedding-tent-rental-in-scottsdale-what-you-need-for-a-backyard-or-venue-ceremony/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/wedding-tent-rental-in-scottsdale-what-you-need-for-a-backyard-or-venue-ceremony/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">96</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-tent-rental-in-scottsdale-what-you-need-for-a-backyard-or-venue-ceremony/yswf9ryyntxndz2bh52fb8?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-wedding-tent-rental-in-scottsdale-what-you-need-for-a-backyard-or-venue-ceremony/yswf9ryyntxndz2bh52fb8?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="96" data-desktop="100">
+                <td class="num">109</td>
+                <td>
+                    <div class="page-name">What Is A Chiavari Chair Comparing Classic Wedding Chair Rentals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/what-is-a-chiavari-chair-comparing-classic-wedding-chair-rentals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/what-is-a-chiavari-chair-comparing-classic-wedding-chair-rentals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">96</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-what-is-a-chiavari-chair-comparing-classic-wedding-chair-rentals/nqzsrx3xlonqjj4hvpz9e6?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-what-is-a-chiavari-chair-comparing-classic-wedding-chair-rentals/nqzsrx3xlonqjj4hvpz9e6?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="92" data-desktop="100">
+                <td class="num">110</td>
+                <td>
+                    <div class="page-name">Will A Tent Keep Guests Dry During A Wedding A Closer Look At Tent Walls</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/will-a-tent-keep-guests-dry-during-a-wedding-a-closer-look-at-tent-walls/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/will-a-tent-keep-guests-dry-during-a-wedding-a-closer-look-at-tent-walls/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">92</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-will-a-tent-keep-guests-dry-during-a-wedding-a-closer-look-at-tent-walls/q7tmtztblrlk3m66fa73ek?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-will-a-tent-keep-guests-dry-during-a-wedding-a-closer-look-at-tent-walls/q7tmtztblrlk3m66fa73ek?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="90" data-desktop="100">
+                <td class="num">111</td>
+                <td>
+                    <div class="page-name">Winter Wedding Decor In Phoenix Elegant Ideas For Cool Season Celebrations</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/winter-wedding-decor-in-phoenix-elegant-ideas-for-cool-season-celebrations/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/winter-wedding-decor-in-phoenix-elegant-ideas-for-cool-season-celebrations/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">90</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-winter-wedding-decor-in-phoenix-elegant-ideas-for-cool-season-celebrations/bczu8v6och3c34hi2uaicc?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-winter-wedding-decor-in-phoenix-elegant-ideas-for-cool-season-celebrations/bczu8v6och3c34hi2uaicc?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="96" data-desktop="100">
+                <td class="num">112</td>
+                <td>
+                    <div class="page-name">All Products</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/all-products/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/all-products/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">96</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-all-products/65s8ts6oxkjh5mr3ahy1bp?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-all-products/65s8ts6oxkjh5mr3ahy1bp?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="63" data-desktop="87">
+                <td class="num">113</td>
+                <td>
+                    <div class="page-name">Dance Floors / Checkered Dance Floor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/dance-floors/checkered-dance-floor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/dance-floors/checkered-dance-floor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">63</span></td>
+                <td class="center"><span class="badge badge-avg">87</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-checkered-dance-floor/tkmfisvap08aqs03nmvipw?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-checkered-dance-floor/tkmfisvap08aqs03nmvipw?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="78" data-desktop="65">
+                <td class="num">114</td>
+                <td>
+                    <div class="page-name">Dance Floors / Classic Maple Dance Floor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/dance-floors/classic-maple-dance-floor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/dance-floors/classic-maple-dance-floor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">78</span></td>
+                <td class="center"><span class="badge badge-avg">65</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-classic-maple-dance-floor/dgqpnh4c38x7ta7g4eavy4?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-classic-maple-dance-floor/dgqpnh4c38x7ta7g4eavy4?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="55" data-desktop="66">
+                <td class="num">115</td>
+                <td>
+                    <div class="page-name">Dance Floors / Dark Maple Dance Floor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/dance-floors/dark-maple-dance-floor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/dance-floors/dark-maple-dance-floor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">55</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-dark-maple-dance-floor/eywtz5mt8doojbiapotfci?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-dark-maple-dance-floor/eywtz5mt8doojbiapotfci?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="69" data-desktop="86">
+                <td class="num">116</td>
+                <td>
+                    <div class="page-name">Dance Floors / Led Dance Floor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/dance-floors/led-dance-floor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/dance-floors/led-dance-floor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">69</span></td>
+                <td class="center"><span class="badge badge-avg">86</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-led-dance-floor/13484qwq6c5ekeuh9iupvm?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-led-dance-floor/13484qwq6c5ekeuh9iupvm?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="77" data-desktop="74">
+                <td class="num">117</td>
+                <td>
+                    <div class="page-name">Dance Floors / Slate Black Dance Floor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/dance-floors/slate-black-dance-floor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/dance-floors/slate-black-dance-floor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">77</span></td>
+                <td class="center"><span class="badge badge-avg">74</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-slate-black-dance-floor/i2lwwzat9v0rv49phsoqfz?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-slate-black-dance-floor/i2lwwzat9v0rv49phsoqfz?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="62" data-desktop="69">
+                <td class="num">118</td>
+                <td>
+                    <div class="page-name">Dance Floors / Slate White Dance Floor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/dance-floors/slate-white-dance-floor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/dance-floors/slate-white-dance-floor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">62</span></td>
+                <td class="center"><span class="badge badge-avg">69</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-slate-white-dance-floor/njvwwho9tlk06aw6ry723p?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors-slate-white-dance-floor/njvwwho9tlk06aw6ry723p?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">119</td>
+                <td>
+                    <div class="page-name">Florals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/florals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/florals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-florals/j0k7jimxid2uv7k2juh69t?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-florals/j0k7jimxid2uv7k2juh69t?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="75" data-desktop="71">
+                <td class="num">120</td>
+                <td>
+                    <div class="page-name">Linens / Fitted Linens</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/linens/fitted-linens/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/linens/fitted-linens/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">75</span></td>
+                <td class="center"><span class="badge badge-avg">71</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-fitted-linens/9r2wg2t8oob5rstm0hduy9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-fitted-linens/9r2wg2t8oob5rstm0hduy9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="61" data-desktop="78">
+                <td class="num">121</td>
+                <td>
+                    <div class="page-name">Linens / Napkins</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/linens/napkins/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/linens/napkins/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">61</span></td>
+                <td class="center"><span class="badge badge-avg">78</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-napkins/yuzvcot9tf6b9esr04la5f?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-napkins/yuzvcot9tf6b9esr04la5f?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="78" data-desktop="67">
+                <td class="num">122</td>
+                <td>
+                    <div class="page-name">Linens / Rectangular Linens</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/linens/rectangular-linens/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/linens/rectangular-linens/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">78</span></td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-rectangular-linens/qr3y3pbodk7z15x0ugwsv1?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-rectangular-linens/qr3y3pbodk7z15x0ugwsv1?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="72" data-desktop="66">
+                <td class="num">123</td>
+                <td>
+                    <div class="page-name">Linens / Round Linens</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/linens/round-linens/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/linens/round-linens/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">72</span></td>
+                <td class="center"><span class="badge badge-avg">66</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-round-linens/wrobj3ehpow1ln3acvb09o?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-round-linens/wrobj3ehpow1ln3acvb09o?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="61" data-desktop="69">
+                <td class="num">124</td>
+                <td>
+                    <div class="page-name">Linens / Runners</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/linens/runners/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/linens/runners/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">61</span></td>
+                <td class="center"><span class="badge badge-avg">69</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-runners/a68aew32wu3n1mvql4vdmn?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens-runners/a68aew32wu3n1mvql4vdmn?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="67" data-desktop="65">
+                <td class="num">125</td>
+                <td>
+                    <div class="page-name">Tradeshow / Exhibitor Essentials</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-essentials/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-essentials/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">67</span></td>
+                <td class="center"><span class="badge badge-avg">65</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-essentials/tzp0k1v1vxxxztw7act9cu?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-essentials/tzp0k1v1vxxxztw7act9cu?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="79" data-desktop="84">
+                <td class="num">126</td>
+                <td>
+                    <div class="page-name">Tradeshow / Exhibitor Flooring</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-flooring/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-flooring/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">79</span></td>
+                <td class="center"><span class="badge badge-avg">84</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-flooring/i2qg6q0qw7m4b4blgm9npi?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-flooring/i2qg6q0qw7m4b4blgm9npi?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const filterInput = document.getElementById('filter');
+  const tbody = document.querySelector('#psi-table tbody');
+  const filterBtns = Array.from(document.querySelectorAll('#score-filters .filter-btn'));
+  const visibleCountEl = document.getElementById('visible-count');
+  const copyVisibleBtn = document.getElementById('copy-visible');
+  let activeScoreFilter = 'all';
+
+  function matchesScoreFilter(row, mode) {
+    const m = Number(row.dataset.mobile);
+    const d = Number(row.dataset.desktop);
+    if (mode === 'needs_work') return m < 90 || d < 90;
+    if (mode === 'poor') return (m >= 0 && m < 50) || (d >= 0 && d < 50);
+    if (mode === 'mobile_lt_90') return m < 90;
+    if (mode === 'desktop_lt_90') return d < 90;
+    if (mode === 'both_lt_90') return m < 90 && d < 90;
+    if (mode === 'good') return m >= 90 && d >= 90;
+    return true;
+  }
+
+  function updateFilterButtonCounts() {
+    const rows = Array.from(tbody.rows);
+    for (const btn of filterBtns) {
+      const mode = btn.dataset.filter;
+      const baseLabel = btn.dataset.baseLabel || btn.textContent;
+      btn.dataset.baseLabel = baseLabel;
+      const cnt = rows.filter((r) => matchesScoreFilter(r, mode)).length;
+      btn.textContent = `${baseLabel} (${cnt})`;
+    }
+  }
+
+  function applyFilters() {
+    const q = filterInput.value.toLowerCase();
+    let shown = 0;
+    const total = tbody.rows.length;
+    for (const row of tbody.rows) {
+      const textOk = !q || row.textContent.toLowerCase().includes(q);
+      const scoreOk = matchesScoreFilter(row, activeScoreFilter);
+      const visible = textOk && scoreOk;
+      row.style.display = visible ? '' : 'none';
+      if (visible) shown += 1;
+    }
+    visibleCountEl.textContent = `Showing ${shown} of ${total}`;
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeScoreFilter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      applyFilters();
+    });
+  });
+
+  filterInput.addEventListener('input', applyFilters);
+
+  copyVisibleBtn.addEventListener('click', async () => {
+    const urls = Array.from(tbody.rows)
+      .filter((r) => r.style.display !== 'none')
+      .map((r) => r.querySelector('.page-url')?.href || '')
+      .filter(Boolean);
+    if (!urls.length) return;
+    try {
+      await navigator.clipboard.writeText(urls.join('\n'));
+      const orig = copyVisibleBtn.textContent;
+      copyVisibleBtn.textContent = `Copied ${urls.length} URLs`;
+      setTimeout(() => { copyVisibleBtn.textContent = orig; }, 1600);
+    } catch {
+      prompt('Copy visible URLs:', urls.join('\n'));
+    }
+  });
+
+  let sortDir = 1;
+  document.querySelectorAll('th[data-sort]').forEach((th) => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      sortDir *= -1;
+      const rows = Array.from(tbody.rows);
+      rows.sort((a, b) => (Number(a.dataset[key]) - Number(b.dataset[key])) * sortDir);
+      rows.forEach((r) => tbody.appendChild(r));
+    });
+  });
+
+  updateFilterButtonCounts();
+  applyFilters();
+</script>
+</body>
+</html>

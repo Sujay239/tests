@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google PageSpeed Insights Audit Report</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1a1d21;
+    --muted: #5f6672;
+    --border: #e3e6eb;
+    --good-bg: #e6f6ec;
+    --good-fg: #0c6b2d;
+    --avg-bg: #fff4e0;
+    --avg-fg: #9a5b00;
+    --poor-bg: #fde8e8;
+    --poor-fg: #b42318;
+    --accent: #1a73e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 20px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; margin-bottom: 20px;
+  }
+  h1 { margin: 0; font-size: 24px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .summary { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 16px; min-width: 130px;
+  }
+  .stat-label { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: .5px; }
+  .stat-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  input[type="search"] {
+    flex: 1 1 280px; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 14px; background: var(--card);
+  }
+  .table-wrap {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: left; }
+  th {
+    background: #fafbfc; font-size: 12px; text-transform: uppercase; color: var(--muted);
+    letter-spacing: .4px; cursor: pointer; user-select: none;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafcff; }
+  .num { color: var(--muted); width: 48px; }
+  .center { text-align: center; width: 110px; }
+  .page-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .page-url { font-size: 12px; color: var(--muted); text-decoration: none; word-break: break-all; }
+  .page-url:hover { color: var(--accent); text-decoration: underline; }
+  .badge {
+    display: inline-block; min-width: 46px; padding: 4px 10px; border-radius: 999px;
+    font-weight: 700; font-size: 13px; text-align: center;
+  }
+  .badge-good { background: var(--good-bg); color: var(--good-fg); }
+  .badge-avg { background: var(--avg-bg); color: var(--avg-fg); }
+  .badge-poor { background: var(--poor-bg); color: var(--poor-fg); }
+  .badge-err { background: #eceef2; color: #555; }
+  .links { width: 320px; white-space: nowrap; }
+  .btn-link, .btn-sub {
+    display: inline-block; padding: 6px 10px; border-radius: 6px; font-size: 12px;
+    font-weight: 600; text-decoration: none; margin: 2px 4px 2px 0;
+  }
+  .btn-link { background: var(--accent); color: #fff; }
+  .btn-link:hover { filter: brightness(0.92); }
+  .btn-sub { background: #eef3fd; color: var(--accent); }
+  .btn-sub:hover { background: #dce8fc; }
+  .err-msg { margin-top: 4px; font-size: 12px; color: var(--poor-fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Google PageSpeed Insights Audit</h1>
+      <div class="meta">Generated: 2026-12-17 19:41:39 · Mode: Browser (pagespeed.web.dev snapshot links)</div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-label">Pages Scanned</div><div class="stat-val">53</div></div>
+      <div class="stat"><div class="stat-label">Avg Mobile</div><div class="stat-val">95</div></div>
+      <div class="stat"><div class="stat-label">Avg Desktop</div><div class="stat-val">97</div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="filter" type="search" placeholder="Filter by page name or URL...">
+  </div>
+
+  <div class="table-wrap">
+    <table id="psi-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Page</th>
+          <th class="center" data-sort="mobile">Mobile &#8597;</th>
+          <th class="center" data-sort="desktop">Desktop &#8597;</th>
+          <th>Generated Report Links</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">1</td>
+                <td>
+                    <div class="page-name">Home</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com/nsp4yu0t4u5ecas4rx7uzt?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com/nsp4yu0t4u5ecas4rx7uzt?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">2</td>
+                <td>
+                    <div class="page-name">About Us</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/about-us/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/about-us/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-about-us/frojzs6ro0u7wzfqc2atrl?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-about-us/frojzs6ro0u7wzfqc2atrl?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">3</td>
+                <td>
+                    <div class="page-name">Our Collection</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/our-collection/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/our-collection/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-our-collection/nid07qxjbnn5qtnxhzp2c0?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-our-collection/nid07qxjbnn5qtnxhzp2c0?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">4</td>
+                <td>
+                    <div class="page-name">Events</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/events/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/events/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-events/dhi8z6trjot5rrxds6143r?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-events/dhi8z6trjot5rrxds6143r?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="36" data-desktop="26">
+                <td class="num">5</td>
+                <td>
+                    <div class="page-name">Gallery</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/gallery/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/gallery/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-poor">36</span></td>
+                <td class="center"><span class="badge badge-poor">26</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gallery/sst6lzn6elyt3enhz6v44d?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gallery/sst6lzn6elyt3enhz6v44d?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="50" data-desktop="59">
+                <td class="num">6</td>
+                <td>
+                    <div class="page-name">Contact Us</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/contact-us/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/contact-us/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">50</span></td>
+                <td class="center"><span class="badge badge-avg">59</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-contact-us/ska9p0ebftv96gl5qmhn6y?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-contact-us/ska9p0ebftv96gl5qmhn6y?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">7</td>
+                <td>
+                    <div class="page-name">A V</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/a-v/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/a-v/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-a-v/aogyopg0km1t8gce824q39?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-a-v/aogyopg0km1t8gce824q39?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="94" data-desktop="100">
+                <td class="num">8</td>
+                <td>
+                    <div class="page-name">Arches</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/arches/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/arches/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">94</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-arches/zx28v6ba93ceb44k1hro8r?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-arches/zx28v6ba93ceb44k1hro8r?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">9</td>
+                <td>
+                    <div class="page-name">Backdrops</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/backdrops/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/backdrops/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-backdrops/e522jiyu4hmo24t0zlnyo7?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-backdrops/e522jiyu4hmo24t0zlnyo7?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">10</td>
+                <td>
+                    <div class="page-name">Champagne Walls</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/champagne-walls/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/champagne-walls/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-champagne-walls/bz20fj6mkz9lm4gi1k4phl?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-champagne-walls/bz20fj6mkz9lm4gi1k4phl?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">11</td>
+                <td>
+                    <div class="page-name">Crowd Control</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/crowd-control/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/crowd-control/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-crowd-control/48h1s5cu5w4pgwrsyudzln?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-crowd-control/48h1s5cu5w4pgwrsyudzln?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">12</td>
+                <td>
+                    <div class="page-name">Dance Floors</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/dance-floors/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/dance-floors/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors/o1fmxk8t7y68dbn34z7d9y?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors/o1fmxk8t7y68dbn34z7d9y?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">13</td>
+                <td>
+                    <div class="page-name">Decor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/decor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/decor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-decor/6croysfeaam51vbaesdw7a?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-decor/6croysfeaam51vbaesdw7a?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="100" data-desktop="100">
+                <td class="num">14</td>
+                <td>
+                    <div class="page-name">Event Packages</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/event-packages/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/event-packages/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-event-packages/3ns3jvahqyqdfcl3kmzb1i?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-event-packages/3ns3jvahqyqdfcl3kmzb1i?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="64" data-desktop="52">
+                <td class="num">15</td>
+                <td>
+                    <div class="page-name">Florals</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/florals/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/florals/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-avg">64</span></td>
+                <td class="center"><span class="badge badge-avg">52</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-florals/cmwkvn1m7y41hxpmvy23sb?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-florals/cmwkvn1m7y41hxpmvy23sb?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">16</td>
+                <td>
+                    <div class="page-name">Games</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/games/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/games/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-games/50dml8cq9n6jhn7ih9opbx?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-games/50dml8cq9n6jhn7ih9opbx?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">17</td>
+                <td>
+                    <div class="page-name">Hvac</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/hvac/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/hvac/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-hvac/vi4yasi39qjrczq0w1stye?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-hvac/vi4yasi39qjrczq0w1stye?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">18</td>
+                <td>
+                    <div class="page-name">Lighting</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/lighting/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/lighting/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lighting/xeqauj7mwmwlml5b5sicuo?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lighting/xeqauj7mwmwlml5b5sicuo?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">19</td>
+                <td>
+                    <div class="page-name">Linens</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/linens/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/linens/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens/cqbnwp8w8x4eidepw0oe5l?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens/cqbnwp8w8x4eidepw0oe5l?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">20</td>
+                <td>
+                    <div class="page-name">Lounge</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/lounge/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/lounge/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lounge/dm37wye21hakmsjfuwr6pk?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lounge/dm37wye21hakmsjfuwr6pk?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">21</td>
+                <td>
+                    <div class="page-name">Miscellaneous</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/miscellaneous/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/miscellaneous/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-miscellaneous/wz8w1atonqirpu2qkb5d2h?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-miscellaneous/wz8w1atonqirpu2qkb5d2h?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">22</td>
+                <td>
+                    <div class="page-name">Pipe And Drape</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/pipe-and-drape/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/pipe-and-drape/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-pipe-and-drape/yop3otrkaukwf4gb20dyml?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-pipe-and-drape/yop3otrkaukwf4gb20dyml?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">23</td>
+                <td>
+                    <div class="page-name">Seating</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/seating/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/seating/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating/8sw2rpquvq9dbq89hyrk2e?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating/8sw2rpquvq9dbq89hyrk2e?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="100" data-desktop="100">
+                <td class="num">24</td>
+                <td>
+                    <div class="page-name">Seating / Chairs</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/seating/chairs/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/seating/chairs/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-chairs/eo37389o3hjsvlwrrc8bb6?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-chairs/eo37389o3hjsvlwrrc8bb6?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="100" data-desktop="100">
+                <td class="num">25</td>
+                <td>
+                    <div class="page-name">Seating / Childrens</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/seating/childrens/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/seating/childrens/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-childrens/blklet7c6ho81awgbc3nrr?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-childrens/blklet7c6ho81awgbc3nrr?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">26</td>
+                <td>
+                    <div class="page-name">Seating / Benches</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/seating/benches/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/seating/benches/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-benches/m97e2qa12g5o9fn523ui2c?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-benches/m97e2qa12g5o9fn523ui2c?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="100" data-desktop="100">
+                <td class="num">27</td>
+                <td>
+                    <div class="page-name">Seating / Throne Chairs</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/seating/throne-chairs/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/seating/throne-chairs/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-throne-chairs/8nc842cepvkrq5ppyt9wp5?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-throne-chairs/8nc842cepvkrq5ppyt9wp5?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">28</td>
+                <td>
+                    <div class="page-name">Signs Letters</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/signs-letters/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/signs-letters/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-signs-letters/i5jq454wj2bka27i81hdrc?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-signs-letters/i5jq454wj2bka27i81hdrc?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">29</td>
+                <td>
+                    <div class="page-name">Sips</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/sips/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/sips/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-sips/lpdczlgwkty6akglhqrruw?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-sips/lpdczlgwkty6akglhqrruw?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">30</td>
+                <td>
+                    <div class="page-name">Staging</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/staging/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/staging/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-staging/cigni3gn5usbeunm9c346j?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-staging/cigni3gn5usbeunm9c346j?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">31</td>
+                <td>
+                    <div class="page-name">Tables</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tables/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tables/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables/qnad99p72gkeb9a8tli2tt?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables/qnad99p72gkeb9a8tli2tt?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">32</td>
+                <td>
+                    <div class="page-name">Tables / Banquet Tables</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tables/banquet-tables/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tables/banquet-tables/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-banquet-tables/97y2qk0e3qdtkwzhxjdgmt?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-banquet-tables/97y2qk0e3qdtkwzhxjdgmt?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">33</td>
+                <td>
+                    <div class="page-name">Tables / Childrens Tables</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tables/childrens-tables/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tables/childrens-tables/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-childrens-tables/v40bsqfrv1td2fmtfhxmgq?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-childrens-tables/v40bsqfrv1td2fmtfhxmgq?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">34</td>
+                <td>
+                    <div class="page-name">Tables / Farm Tables</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tables/farm-tables/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tables/farm-tables/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-farm-tables/5hg0h8h25q4l1eh2lf8qjo?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-farm-tables/5hg0h8h25q4l1eh2lf8qjo?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">35</td>
+                <td>
+                    <div class="page-name">Tables / Specialty Tables</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tables/specialty-tables/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tables/specialty-tables/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-specialty-tables/lb6w0wgbvm79sro0szr2sp?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-specialty-tables/lb6w0wgbvm79sro0szr2sp?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">36</td>
+                <td>
+                    <div class="page-name">Tableware</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tableware/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tableware/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware/t66x23entztjaobd9goq8e?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware/t66x23entztjaobd9goq8e?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">37</td>
+                <td>
+                    <div class="page-name">Tableware / Catering</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tableware/catering/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tableware/catering/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-catering/j2pch2mujxdfou4wqa0198?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-catering/j2pch2mujxdfou4wqa0198?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">38</td>
+                <td>
+                    <div class="page-name">Tableware / Dinnerware</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tableware/dinnerware/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tableware/dinnerware/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-dinnerware/7t9d5m9vblpwvy2e997dnl?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-dinnerware/7t9d5m9vblpwvy2e997dnl?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="96" data-desktop="100">
+                <td class="num">39</td>
+                <td>
+                    <div class="page-name">Tableware / Flatware</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tableware/flatware/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tableware/flatware/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">96</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-flatware/n2s71vd4bv9ke6wtxhutht?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-flatware/n2s71vd4bv9ke6wtxhutht?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">40</td>
+                <td>
+                    <div class="page-name">Tableware / Glassware</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tableware/glassware/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tableware/glassware/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-glassware/iel9oq5f8z1ynx6whqjknb?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-glassware/iel9oq5f8z1ynx6whqjknb?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">41</td>
+                <td>
+                    <div class="page-name">Tents</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tents/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tents/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents/lrqlitymhiicf6qcga05ko?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents/lrqlitymhiicf6qcga05ko?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">42</td>
+                <td>
+                    <div class="page-name">Tents / Frame Tent</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tents/frame-tent/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tents/frame-tent/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-frame-tent/a5nme7qnfcz7vscvnu503l?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-frame-tent/a5nme7qnfcz7vscvnu503l?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">43</td>
+                <td>
+                    <div class="page-name">Tents / Gable Frame Tents</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tents/gable-frame-tents/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tents/gable-frame-tents/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-gable-frame-tents/uxztht1i143l9ktbo70odx?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-gable-frame-tents/uxztht1i143l9ktbo70odx?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">44</td>
+                <td>
+                    <div class="page-name">Tents / Clear Tents</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tents/clear-tents/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tents/clear-tents/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-clear-tents/u11g4jn5dg5rh9f53ps0gz?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-clear-tents/u11g4jn5dg5rh9f53ps0gz?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">45</td>
+                <td>
+                    <div class="page-name">Tents / Pole Tent</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tents/pole-tent/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tents/pole-tent/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pole-tent/xekk7segov7ktht3n10ri9?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pole-tent/xekk7segov7ktht3n10ri9?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">46</td>
+                <td>
+                    <div class="page-name">Tents / High Peak Frame Tents</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tents/high-peak-frame-tents/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tents/high-peak-frame-tents/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-high-peak-frame-tents/oe4brldmarehwe4hrorpwr?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-high-peak-frame-tents/oe4brldmarehwe4hrorpwr?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="99" data-desktop="100">
+                <td class="num">47</td>
+                <td>
+                    <div class="page-name">Tents / Pop Up Canopies</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tents/pop-up-canopies/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tents/pop-up-canopies/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">99</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pop-up-canopies/z2lklqfh4l9blkfx3e7jdd?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pop-up-canopies/z2lklqfh4l9blkfx3e7jdd?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">48</td>
+                <td>
+                    <div class="page-name">Tradeshow</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow/re003137463h7gw4ot36jb?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow/re003137463h7gw4ot36jb?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">49</td>
+                <td>
+                    <div class="page-name">Tradeshow / Exhibitor Seating</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-seating/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-seating/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-seating/k94y18y59l66op7mhq97be?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-seating/k94y18y59l66op7mhq97be?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">50</td>
+                <td>
+                    <div class="page-name">Tradeshow / Exhibitor Tables</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-tables/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-tables/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-tables/1z990a8ruuiiogbya1xox7?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-tables/1z990a8ruuiiogbya1xox7?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="98" data-desktop="100">
+                <td class="num">51</td>
+                <td>
+                    <div class="page-name">Tradeshow / Exhibitor Linens</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-linens/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-linens/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">98</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-linens/qp40zkg2t5r33f4v0y5hye?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-linens/qp40zkg2t5r33f4v0y5hye?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">52</td>
+                <td>
+                    <div class="page-name">Tradeshow / Exhibitor Decor</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-decor/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-decor/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-decor/06vd5bx2duzgarx338xr69?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-decor/06vd5bx2duzgarx338xr69?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+            <tr data-mobile="97" data-desktop="100">
+                <td class="num">53</td>
+                <td>
+                    <div class="page-name">Tradeshow / Exhibitor Lighting</div>
+                    <a class="page-url" href="https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-lighting/" target="_blank" rel="noopener">https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-lighting/</a>
+                    
+                </td>
+                <td class="center"><span class="badge badge-good">97</span></td>
+                <td class="center"><span class="badge badge-good">100</span></td>
+                <td class="links"><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-lighting/ay2aj4v0u3n1fw1pzqzwpj?form_factor=mobile" target="_blank" rel="noopener">Mobile Report</a><a class="btn-link" href="https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-lighting/ay2aj4v0u3n1fw1pzqzwpj?form_factor=desktop" target="_blank" rel="noopener">Desktop Report</a></td>
+            </tr>
+            
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const filterInput = document.getElementById('filter');
+  const tbody = document.querySelector('#psi-table tbody');
+  filterInput.addEventListener('input', () => {
+    const q = filterInput.value.toLowerCase();
+    for (const row of tbody.rows) {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    }
+  });
+  let sortDir = 1;
+  document.querySelectorAll('th[data-sort]').forEach((th) => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      sortDir *= -1;
+      const rows = Array.from(tbody.rows);
+      rows.sort((a, b) => (Number(a.dataset[key]) - Number(b.dataset[key])) * sortDir);
+      rows.forEach((r) => tbody.appendChild(r));
+    });
+  });
+</script>
+</body>
+</html>

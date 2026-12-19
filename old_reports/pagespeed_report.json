@@ -1,0 +1,479 @@
+[
+  {
+    "url": "https://staging4.captivateeventrentals.com/",
+    "name": "Home",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com/nsp4yu0t4u5ecas4rx7uzt?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com/nsp4yu0t4u5ecas4rx7uzt?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/about-us/",
+    "name": "About Us",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-about-us/frojzs6ro0u7wzfqc2atrl?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-about-us/frojzs6ro0u7wzfqc2atrl?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/our-collection/",
+    "name": "Our Collection",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-our-collection/nid07qxjbnn5qtnxhzp2c0?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-our-collection/nid07qxjbnn5qtnxhzp2c0?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/events/",
+    "name": "Events",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-events/dhi8z6trjot5rrxds6143r?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-events/dhi8z6trjot5rrxds6143r?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/gallery/",
+    "name": "Gallery",
+    "mobile_score": 36,
+    "desktop_score": 26,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gallery/sst6lzn6elyt3enhz6v44d?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-gallery/sst6lzn6elyt3enhz6v44d?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/contact-us/",
+    "name": "Contact Us",
+    "mobile_score": 50,
+    "desktop_score": 59,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-contact-us/ska9p0ebftv96gl5qmhn6y?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-contact-us/ska9p0ebftv96gl5qmhn6y?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/a-v/",
+    "name": "A V",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-a-v/aogyopg0km1t8gce824q39?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-a-v/aogyopg0km1t8gce824q39?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/arches/",
+    "name": "Arches",
+    "mobile_score": 94,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-arches/zx28v6ba93ceb44k1hro8r?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-arches/zx28v6ba93ceb44k1hro8r?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/backdrops/",
+    "name": "Backdrops",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-backdrops/e522jiyu4hmo24t0zlnyo7?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-backdrops/e522jiyu4hmo24t0zlnyo7?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/champagne-walls/",
+    "name": "Champagne Walls",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-champagne-walls/bz20fj6mkz9lm4gi1k4phl?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-champagne-walls/bz20fj6mkz9lm4gi1k4phl?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/crowd-control/",
+    "name": "Crowd Control",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-crowd-control/48h1s5cu5w4pgwrsyudzln?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-crowd-control/48h1s5cu5w4pgwrsyudzln?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/dance-floors/",
+    "name": "Dance Floors",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors/o1fmxk8t7y68dbn34z7d9y?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-dance-floors/o1fmxk8t7y68dbn34z7d9y?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/decor/",
+    "name": "Decor",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-decor/6croysfeaam51vbaesdw7a?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-decor/6croysfeaam51vbaesdw7a?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/event-packages/",
+    "name": "Event Packages",
+    "mobile_score": 100,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-event-packages/3ns3jvahqyqdfcl3kmzb1i?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-event-packages/3ns3jvahqyqdfcl3kmzb1i?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/florals/",
+    "name": "Florals",
+    "mobile_score": 64,
+    "desktop_score": 52,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-florals/cmwkvn1m7y41hxpmvy23sb?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-florals/cmwkvn1m7y41hxpmvy23sb?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/games/",
+    "name": "Games",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-games/50dml8cq9n6jhn7ih9opbx?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-games/50dml8cq9n6jhn7ih9opbx?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/hvac/",
+    "name": "Hvac",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-hvac/vi4yasi39qjrczq0w1stye?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-hvac/vi4yasi39qjrczq0w1stye?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/lighting/",
+    "name": "Lighting",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lighting/xeqauj7mwmwlml5b5sicuo?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lighting/xeqauj7mwmwlml5b5sicuo?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/linens/",
+    "name": "Linens",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens/cqbnwp8w8x4eidepw0oe5l?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-linens/cqbnwp8w8x4eidepw0oe5l?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/lounge/",
+    "name": "Lounge",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lounge/dm37wye21hakmsjfuwr6pk?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-lounge/dm37wye21hakmsjfuwr6pk?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/miscellaneous/",
+    "name": "Miscellaneous",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-miscellaneous/wz8w1atonqirpu2qkb5d2h?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-miscellaneous/wz8w1atonqirpu2qkb5d2h?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/pipe-and-drape/",
+    "name": "Pipe And Drape",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-pipe-and-drape/yop3otrkaukwf4gb20dyml?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-pipe-and-drape/yop3otrkaukwf4gb20dyml?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/seating/",
+    "name": "Seating",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating/8sw2rpquvq9dbq89hyrk2e?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating/8sw2rpquvq9dbq89hyrk2e?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/seating/chairs/",
+    "name": "Seating / Chairs",
+    "mobile_score": 100,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-chairs/eo37389o3hjsvlwrrc8bb6?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-chairs/eo37389o3hjsvlwrrc8bb6?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/seating/childrens/",
+    "name": "Seating / Childrens",
+    "mobile_score": 100,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-childrens/blklet7c6ho81awgbc3nrr?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-childrens/blklet7c6ho81awgbc3nrr?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/seating/benches/",
+    "name": "Seating / Benches",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-benches/m97e2qa12g5o9fn523ui2c?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-benches/m97e2qa12g5o9fn523ui2c?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/seating/throne-chairs/",
+    "name": "Seating / Throne Chairs",
+    "mobile_score": 100,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-throne-chairs/8nc842cepvkrq5ppyt9wp5?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-seating-throne-chairs/8nc842cepvkrq5ppyt9wp5?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/signs-letters/",
+    "name": "Signs Letters",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-signs-letters/i5jq454wj2bka27i81hdrc?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-signs-letters/i5jq454wj2bka27i81hdrc?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/sips/",
+    "name": "Sips",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-sips/lpdczlgwkty6akglhqrruw?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-sips/lpdczlgwkty6akglhqrruw?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/staging/",
+    "name": "Staging",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-staging/cigni3gn5usbeunm9c346j?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-staging/cigni3gn5usbeunm9c346j?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tables/",
+    "name": "Tables",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables/qnad99p72gkeb9a8tli2tt?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables/qnad99p72gkeb9a8tli2tt?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tables/banquet-tables/",
+    "name": "Tables / Banquet Tables",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-banquet-tables/97y2qk0e3qdtkwzhxjdgmt?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-banquet-tables/97y2qk0e3qdtkwzhxjdgmt?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tables/childrens-tables/",
+    "name": "Tables / Childrens Tables",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-childrens-tables/v40bsqfrv1td2fmtfhxmgq?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-childrens-tables/v40bsqfrv1td2fmtfhxmgq?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tables/farm-tables/",
+    "name": "Tables / Farm Tables",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-farm-tables/5hg0h8h25q4l1eh2lf8qjo?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-farm-tables/5hg0h8h25q4l1eh2lf8qjo?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tables/specialty-tables/",
+    "name": "Tables / Specialty Tables",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-specialty-tables/lb6w0wgbvm79sro0szr2sp?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tables-specialty-tables/lb6w0wgbvm79sro0szr2sp?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tableware/",
+    "name": "Tableware",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware/t66x23entztjaobd9goq8e?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware/t66x23entztjaobd9goq8e?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tableware/catering/",
+    "name": "Tableware / Catering",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-catering/j2pch2mujxdfou4wqa0198?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-catering/j2pch2mujxdfou4wqa0198?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tableware/dinnerware/",
+    "name": "Tableware / Dinnerware",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-dinnerware/7t9d5m9vblpwvy2e997dnl?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-dinnerware/7t9d5m9vblpwvy2e997dnl?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tableware/flatware/",
+    "name": "Tableware / Flatware",
+    "mobile_score": 96,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-flatware/n2s71vd4bv9ke6wtxhutht?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-flatware/n2s71vd4bv9ke6wtxhutht?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tableware/glassware/",
+    "name": "Tableware / Glassware",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-glassware/iel9oq5f8z1ynx6whqjknb?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tableware-glassware/iel9oq5f8z1ynx6whqjknb?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tents/",
+    "name": "Tents",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents/lrqlitymhiicf6qcga05ko?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents/lrqlitymhiicf6qcga05ko?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tents/frame-tent/",
+    "name": "Tents / Frame Tent",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-frame-tent/a5nme7qnfcz7vscvnu503l?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-frame-tent/a5nme7qnfcz7vscvnu503l?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tents/gable-frame-tents/",
+    "name": "Tents / Gable Frame Tents",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-gable-frame-tents/uxztht1i143l9ktbo70odx?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-gable-frame-tents/uxztht1i143l9ktbo70odx?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tents/clear-tents/",
+    "name": "Tents / Clear Tents",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-clear-tents/u11g4jn5dg5rh9f53ps0gz?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-clear-tents/u11g4jn5dg5rh9f53ps0gz?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tents/pole-tent/",
+    "name": "Tents / Pole Tent",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pole-tent/xekk7segov7ktht3n10ri9?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pole-tent/xekk7segov7ktht3n10ri9?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tents/high-peak-frame-tents/",
+    "name": "Tents / High Peak Frame Tents",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-high-peak-frame-tents/oe4brldmarehwe4hrorpwr?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-high-peak-frame-tents/oe4brldmarehwe4hrorpwr?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tents/pop-up-canopies/",
+    "name": "Tents / Pop Up Canopies",
+    "mobile_score": 99,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pop-up-canopies/z2lklqfh4l9blkfx3e7jdd?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tents-pop-up-canopies/z2lklqfh4l9blkfx3e7jdd?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tradeshow/",
+    "name": "Tradeshow",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow/re003137463h7gw4ot36jb?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow/re003137463h7gw4ot36jb?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-seating/",
+    "name": "Tradeshow / Exhibitor Seating",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-seating/k94y18y59l66op7mhq97be?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-seating/k94y18y59l66op7mhq97be?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-tables/",
+    "name": "Tradeshow / Exhibitor Tables",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-tables/1z990a8ruuiiogbya1xox7?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-tables/1z990a8ruuiiogbya1xox7?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-linens/",
+    "name": "Tradeshow / Exhibitor Linens",
+    "mobile_score": 98,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-linens/qp40zkg2t5r33f4v0y5hye?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-linens/qp40zkg2t5r33f4v0y5hye?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-decor/",
+    "name": "Tradeshow / Exhibitor Decor",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-decor/06vd5bx2duzgarx338xr69?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-decor/06vd5bx2duzgarx338xr69?form_factor=desktop",
+    "error": ""
+  },
+  {
+    "url": "https://staging4.captivateeventrentals.com/product-category/tradeshow/exhibitor-lighting/",
+    "name": "Tradeshow / Exhibitor Lighting",
+    "mobile_score": 97,
+    "desktop_score": 100,
+    "mobile_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-lighting/ay2aj4v0u3n1fw1pzqzwpj?form_factor=mobile",
+    "desktop_link": "https://pagespeed.web.dev/analysis/https-staging4-captivateeventrentals-com-product-category-tradeshow-exhibitor-lighting/ay2aj4v0u3n1fw1pzqzwpj?form_factor=desktop",
+    "error": ""
+  }
+]
